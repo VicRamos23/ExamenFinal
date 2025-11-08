@@ -1,0 +1,11 @@
+{
+  "appName": "ExamenFinal",
+  "version": "1.0.0",
+  "db": {
+    "host": "use .env DB_HOST",
+    "user": "use .env DB_USER",
+    "password": "use .env DB_PASSWORD",
+    "database": "use .env DB_NAME",
+    "port": "use .env DB_PORT"
+  }
+}

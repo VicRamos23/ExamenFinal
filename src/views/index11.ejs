@@ -1,0 +1,40 @@
+<%- include('layout', { title: 'Listado de Vehículos' , body: `
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">Venta de Vehículos</h5>
+    <a href="/vehiculos/nuevo" class="btn btn-primary">Guardar en BD</a>
+  </div>
+  <div class="card-body p-0">
+    <table class="table table-striped mb-0">
+      <thead>
+        <tr>
+          <th>ID_VEHICULO_11</th>
+          <th>MARCA_11</th>
+          <th>MODELO_11</th>
+          <th>PRECIO_11</th>
+          <th>CANTIDAD_11</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+      ${vehiculos.map(v => `
+        <tr>
+          <td>${v.ID_VEHICULO_11}</td>
+          <td>${v.MARCA_11}</td>
+          <td>${v.MODELO_11}</td>
+          <td>Q ${Number(v.PRECIO_11).toFixed(2)}</td>
+          <td>${v.CANTIDAD_11}</td>
+          <td class="d-flex gap-2">
+            <a class="btn btn-sm btn-outline-secondary" href="/vehiculos/${v.ID_VEHICULO_11}">Mostrar</a>
+            <a class="btn btn-sm btn-warning" href="/vehiculos/${v.ID_VEHICULO_11}/editar">Modificar</a>
+            <form action="/vehiculos/${v.ID_VEHICULO_11}?_method=DELETE" method="POST" onsubmit="return confirm('¿Eliminar?');">
+              <button class="btn btn-sm btn-danger" type="submit">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      `).join('')}
+      </tbody>
+    </table>
+  </div>
+</div>
+` }) %>
